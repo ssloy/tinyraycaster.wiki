@@ -99,15 +99,15 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/68d2cd560
 <h1>Step 4: Virtual Rangefinder aka first raycasting</h1>
 In addition to the player's coordinates, it would be nice to know in which direction he is looking. So let's add `player_a` variable, it gives the direction of the player's gaze (the angle between the view direction and the x axis):
 
-<img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player2.png"/>
+[](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player2.png)
 
-Now I want a point to slide along the orange ray. How to do it? Extremely simple, look at the green triangle. We know that `cos(player_a) = a/c`, and `sin(player_a) = b/c`. 
+Now I want a point to slide along the orange ray. How to do it? Look at the green triangle. We know that `cos(player_a) = a/c`, and `sin(player_a) = b/c`. 
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player3.png"/>
 
-Что будет, если я произвольно возьму значение c (положительное) и посчитаю x = player_x + c*cos(player_a) и y = player_y + c*sin(player_a)? Мы окажемся в фиолетовой точке; варьируя параметр c от нуля до бесконечности, мы можем заставить скользить эту фиолетовую точку вдоль нашего оранжевого луча, причём c - это расстояние от (x,y) до (player_x, player_y)!
+Now let us take an arbitrary (positive) value `c` and then compute `x = player_x + c*cos(player_a)` and `y = player_y + c*sin(player_a)`. Obviously, it will give us the magenta point; if we vary the parameter `c` from 0 to +infinity, the magenta point would slide along the orange ray. Moreover, `c` is the distance from the point `(x,y)` to the point `(player_x, player_y)`!
 
-Сердце нашего графического движка - это вот такой цикл:
+The heart of our 3D engine is this loop:
 
 ```c++
    float c = 0;   
@@ -118,16 +118,18 @@ Now I want a point to slide along the orange ray. How to do it? Extremely simple
    }
 ```
 
-Мы двигаем точку (x,y) вдоль луча, если она натыкается на препятствие на карте, то прерываем цикл, и переменная c даёт расстояние до препятствия! Чем не лазерный дальномер?
+We make the point `(x,y)` slide along the ray, if it hits an obstacle, we break the loop, and the variable `c` gives us the distance to the obstacle!  
+
+Мы двигаем точку (x,y) вдоль луча, если она натыкается на препятствие на карте, то прерываем цикл, и переменная c даёт расстояние до препятствия! Exactly like a laser rangefinder.
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/004.png"/>
 
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/9475f8d10d9d3a3e9eae04e4910f4f7f7cbccdd8">можно посмотреть тут</a>. 
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/9475f8d10d9d3a3e9eae04e4910f4f7f7cbccdd8">modifications here</a>. 
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/9475f8d10d9d3a3e9eae04e4910f4f7f7cbccdd8"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 5: сектор обзора</h1>
+<h1>Step 5: field of view</h1>
 Один луч это прекрасно, но всё же наши глаза видят целый сектор. Давайте назовём угол обзора fov (field of view):
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player4.png"/>
