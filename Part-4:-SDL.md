@@ -8,18 +8,19 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/152b47782
 <h1>Step 19: event handling and cleaning</h1>
 Event handling is a piece of cake, I won't describe it. After linkage with SDL I have removed the dependency on stb_image.h. STB libraries are stunningly beautiful, but the compile time is abusive.
 
-The source code for the 19th step is <a href="https://github.com/ssloy/tinyraycaster">the newest code in this repository</a>. A typical run of the code looks something like this:
+The source code for the 19th step is <a href="https://github.com/ssloy/tinyraycaster">the newest code in this repository</a>. A typical execution of the code looks something like this (click on the image for a youtube video):
 
-<video>https://www.youtube.com/watch?v=zPIVTqVilCM</video>
+[![TinyRayCaster](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/017.png)](https://youtu.be/zPIVTqVilCM)
 
-<h1>Заключение</h1>
-Мой код на данный момент содержит только 486  строк, и при этом я на них совершенно не экономил:
+<h1>Conclusion</h1>
+
+As I write this text, the repository contains mere 486 lines of code:
 
 ```sh
 haqreu@daffodil:~/tinyraycaster$ cat *.cpp *.h | wc -l
 486
 ```
 
-Я не вылизывал свой код, намеренно вывалив грязное бельё. Да, я так пишу (и не я один). Одним субботним утром я просто сел и написал вот это :)
+I intentionally did not polish the source code, throwing at you my dirty laundry. Yup, that's what my code looks like (and I'm not the only one). One Saturday morning I just sat down and wrote this :)
 
-Я не стал делать законченную игру, моя задача - лишь придать начальный импульс для полёта вашей фантазии. Пишите ваш собственный код, он наверняка будет лучше моего. Делитесь вашим кодом, делитесь вашими идеями, шлите пулл реквесты.
+I didn't make a completed game, my goal is to give an initial impulse to your fantasy. Write your own code, it be better than mine for sure. Share your code, share your ideas, send pull requests.
