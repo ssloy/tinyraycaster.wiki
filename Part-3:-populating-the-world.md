@@ -1,7 +1,5 @@
-under construction
-
-<h1>Этап 13: рисуем монстров на карте</h1>
-Что такое монстр в нашей игре? Это его координаты и номер текстуры:
+<h1>Step 13: draw monsters on the map</h1>
+What a monster is? It can be represented by coordinates and a texture id:
 
 ```c++
 struct Sprite {
@@ -14,16 +12,17 @@ struct Sprite {
 std::vector<Sprite> sprites{ {1.834, 8.765, 0}, {5.323, 5.365, 1}, {4.123, 10.265, 1} };
 ```
 
-Определив несколько монстров, для начала просто отрисуем их на карте:
+Having defined few monsters, let us draw them on the map:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/013.png"/>
 
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/323e3f7c24e220260ef651ecf039b1ffce1d0cda">можно посмотреть тут</a>. 
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/323e3f7c24e220260ef651ecf039b1ffce1d0cda">modifications here</a>. 
+
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/323e3f7c24e220260ef651ecf039b1ffce1d0cda"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 14: чёрные квадраты вместо монстров в 3Д</h1>
-Теперь будем рисовать спрайты в 3Д окошке. Для этого нам нужно определить две вещи: положение спрайта на экране и его размер. Вот так выглядит функция, рисующая чёрный квадратик на месте каждого спрайта:
+<h1>Step 14: black squares as a placeholder</h1>
+Now we will draw sprites in our 3D viewport. For each sprite we need to compute two things: its position on the screen and its size. This function draws a black square on the screen for each sprite:
 
 ```c++
 void draw_sprite(Sprite &sprite, FrameBuffer &fb, Player &player, Texture &tex_sprites) {
@@ -50,29 +49,32 @@ void draw_sprite(Sprite &sprite, FrameBuffer &fb, Player &player, Texture &tex_s
 }
 ```
 
-Давайте разбираться, как она работает. Вот схема:
+Let us break it down. First, start with this drawing:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/sprite.png"/>
 
-В первой строчке мы считаем абсолютный угол sprite_dir (угол между направлением от игрока к спрайту и осью абсцисс). Относительный угол между спрайтом и направлением взгляда очевидно получается простым вычитанием двух абсолютных углов: sprite_dir - player.a. Расстояние от игрока до спрайта посчитать тривиально, а размер спрайта - простое деление размера экрана на расстояние. Ну, на всякий случай я обрезал двумя тысячами сверху, чтобы не получить гигантские квадраты (кстати, этот код запросто может поделить на ноль). h_offset и v_offset дают координаты верхнего левого угла спрайта на экране; затем простой двойной цикл заливает наш квадратик чёрным цветом. Проверьте с ручкой и бумажкой правильность вычисления h_offset и v_offset, в моём коммите (некритичная) ошибка, верить коду в статье :) Ну, и более свежий код в репозитории тоже уже исправлен. 
+In the very first line of our function we compute the angle `sprite_dir`. It is an absolute angle, angle between the direction from the player to the sprite and the x axis. The relative angle between the player's gaze direction and the sprite is easy to compute with a simple subtratcion: `sprite_dir - player.a`. The distance from the player to the sprite is trivial to compute, and the sprite screen size can be obtained as a simple division by the distance. I clamped the max sprite size by 2000 pixels, otherwise nothing prevents the squares to be HUGE. By the way, nothing prevents this code to divide by zero. `h_offset` and `v_offset` give screen coordinates of the upper left corner of the sprite. To draw the sprite we need a simple double loop.
+
+Take a pencil and check all the computations. By the way, the commit contains an (non-critical) bug; this text is correct. The bug was also fixed in the repository with later commits. 
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/014.png"/>
 
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/3d99cf0bb63a5a95a9868dbc1c1f011ace665c15">можно посмотреть тут</a>. 
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/3d99cf0bb63a5a95a9868dbc1c1f011ace665c15">modifications here</a>. 
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/3d99cf0bb63a5a95a9868dbc1c1f011ace665c15"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 15: карта глубины</h1>
-Чудо хороши наши квадратики, да только одна проблема: дальний монстр выглядывает из-за угла, а квадратик нарисован целиком. Как быть? Очень просто. Мы отрисовываем спрайты уже <b>после</b> того, как были нарисованы стены. Поэтому для каждого столбца нашего экрана нам известно расстояние до ближайшей стены. Сохраним эти расстояния в массив 512 значений, и передадим массив функции отрисовки спрайта. Спрайты же тоже рисуются столбец за столбцом, вот и будем для каждого столбца спрайта сравнивать расстояние до него со значением из нашего массива глубины.
+<h1>Step 15: depth map</h1>
+Our squares are miraculously good, if not for one problem: the farthes monster hides behind the wall, while the black square is drawn entirely. How to fix that? Very simple. We draw sprites *after* the walls have been drawn. Therefore, for each column of our screen (each ray casted) we know the distance to the nearest wall. Let's save these distances into an `array[512]`. Later on, pass this array to the sprite drawing function. Sprites are also drawn column by column, thus for each sprite column we can compare the distance with the depth array.
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/015.png?2"/>
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/ea577d67088656918a85911448b9539421a8f3e1">можно посмотреть тут</a>. 
+
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/ea577d67088656918a85911448b9539421a8f3e1">modifications here</a>. 
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/ea577d67088656918a85911448b9539421a8f3e1"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 16: проблема со спрайтами</h1>
+<h1>Step 16: one more problem with the sprites</h1>
 Отличные получились монстры, не правда ли? А вот на этом этапе я не буду добавлять никакой функциональности, наоборот всё сломаю, добавив ещё одного монстра:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/016.png?2"/>
