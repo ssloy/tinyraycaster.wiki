@@ -75,24 +75,25 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/ea577d670
 
 <hr/>
 <h1>Step 16: one more problem with the sprites</h1>
-Отличные получились монстры, не правда ли? А вот на этом этапе я не буду добавлять никакой функциональности, наоборот всё сломаю, добавив ещё одного монстра:
+I love my monsters, but at this step I would not add any new features, I'll break the renders by adding one more monster:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/016.png?2"/>
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/f2db6b113af0151c06b65460d892531a3739a579">можно посмотреть тут</a>. 
+
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/f2db6b113af0151c06b65460d892531a3739a579">modifications here</a>. 
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/f2db6b113af0151c06b65460d892531a3739a579"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 17: сортировка спрайтов</h1>
-В чём была проблема? Проблема в том, что у меня может быть произвольный порядок отрисовки спрайтов, и для каждого из них я сравниваю его расстояние со стенами, но никак не с другими спрайтами, вот и вылезло дальнее существо поверх самого ближнего. Можно ли адаптировать решение с картой глубин для отрисовки спрайтов? 
+<h1>Step 17: sort the sprites</h1>
+What was the problem? The problem is that we can have an arbitrary order of sprites drawing, and for each of them I compare its distance with the walls, but not with other sprites. So it is only reasonable for the distant creature to show in fron of the closest one. Tell me, is it possible to adapt the depth map approach for sprite drawing?
 
-<spoiler>
-Правильный ответ: "можно". А вот как? Пишите в комментариях.
-</spoiler>
-Я пойду другим путём, решив проблему тупо в лоб. Я просто буду рисовать все спрайты от самого далёкого к самому ближнему. То есть, я отсортирую спрайты по убыванию расстояния, и нарисую их в этом порядке.
+The answer is yes. How? Think about it.
+
+I'm gonna go the other way, I use the brute force. I'll just paint all the sprites from the farthest to the closest. That is, I will sort the sprites in descending order of distance to the player, and draw them in that order.
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/017.png?2"/>
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/63f1a5639a0f895da1c60e3698105f740f3aa319">можно посмотреть тут</a>. 
+
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/63f1a5639a0f895da1c60e3698105f740f3aa319">modifications here</a>. 
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/63f1a5639a0f895da1c60e3698105f740f3aa319"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
