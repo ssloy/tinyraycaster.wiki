@@ -11,7 +11,7 @@ under construction
 
 <a href="https://github.com/ssloy/tinyraycaster/commit/90b7cfb0f2e715219f81836b8b3130a5f54c3ef2">Вот так выглядит</a> полный C++ код, который рисует то, что нам нужно:
 
-<source lang="cpp">
+```c++
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -59,7 +59,8 @@ int main() {
 
     return 0;
 }
-</source>
+```
+
 Если у вас под рукой нет компилятора, то это не беда, при наличии учётной записи на гитхабе этот код можно посмотреть, отредактировать и запустить (sic!) в один клик прямо из браузера.
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/90b7cfb0f2e715219f81836b8b3130a5f54c3ef2"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
@@ -112,14 +113,15 @@ int main() {
 
 Сердце нашего графического движка - это вот такой цикл:
 
-<source lang="cpp">
+```c++
    float c = 0;   
     for (; c<20; c+=.05) {
         float x = player_x + c*cos(player_a);
         float y = player_y + c*sin(player_a);
         if (map[int(x)+int(y)*map_w]!=' ') break;
    }
-</source>
+```
+
 Мы двигаем точку (x,y) вдоль луча, если она натыкается на препятствие на карте, то прерываем цикл, и переменная c даёт расстояние до препятствия! Чем не лазерный дальномер?
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/004.png"/>
