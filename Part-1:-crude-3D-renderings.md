@@ -1,3 +1,6 @@
+The project depends on SDL2, but the GUI and event handling appear quite late, (midnight Saturday :) 
+We can do all the rendering without any GUI libraries.
+
 So, I start with a bare C++ compiler, nothing else. I break the code into steps; as in my previous articles on graphics, I adhere to the rule "one step = one commit". Github offers a very nice way to highlight changes made with every commit.
 
 <h1>Step 1: Save an image to disk</h1>
