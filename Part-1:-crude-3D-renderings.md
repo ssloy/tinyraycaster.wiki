@@ -73,7 +73,7 @@ Finally a dooble loop sweeps the picture and fills it with a color gradient. The
 <h1>Step 2: draw the map</h1>
 We need a map of our world. At this step I just want to define the data structure and draw a map on the screen. That's how should look like:
 
-<img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/002.png"/>
+![](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/002.png)
 
 You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/c6a12066bffdaf09e0fb68551e9eaea995fdab49">modifications here</a>. It is very simple: I have hardcoded the map into a one-dimensional array, defined a draw_rectangle function, and have drawn every non-empty cell of the map.
 
@@ -96,7 +96,7 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/68d2cd560
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/68d2cd560e1fa6b8a8850a55cdf19ff3f34f1b03"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Step 4: Virtual Rangefinder aka first raycasting</h1>
+<h1>Step 4: virtual rangefinder aka first raycasting</h1>
 In addition to the player's coordinates, it would be nice to know in which direction he is looking. So let's add `player_a` variable, it gives the direction of the player's gaze (the angle between the view direction and the x axis):
 
 [](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player2.png)
@@ -118,9 +118,7 @@ The heart of our 3D engine is this loop:
    }
 ```
 
-We make the point `(x,y)` slide along the ray, if it hits an obstacle, we break the loop, and the variable `c` gives us the distance to the obstacle!  
-
-Мы двигаем точку (x,y) вдоль луча, если она натыкается на препятствие на карте, то прерываем цикл, и переменная c даёт расстояние до препятствия! Exactly like a laser rangefinder.
+We make the point `(x,y)` slide along the ray, if it hits an obstacle, we break the loop, and the variable `c` gives us the distance to the obstacle! Exactly like a laser rangefinder.
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/004.png"/>
 
