@@ -40,7 +40,7 @@ under construction
 <h1>Этап 12: время рефакторить!</h1>
 На этом этапе я ничего нового не стал делать, просто занялся генеральной уборкой. До сего момента у меня был один гигантский (185 строк!) файл, и в нём стало трудно работать. Поэтому я его разбил на тучу мелких, к сожалению, попутно почти удвоив размер кода (319 строк), не добавив никакой функциональности. Но зато стало гораздо удобнее пользоваться, например, чтобы сгенерировать анимацию, достаточно сделать вот такой цикл:
 
-<source lang="cpp">
+```c++
     for (size_t frame=0; frame<360; frame++) {
         std::stringstream ss;
         ss << std::setfill('0') << std::setw(5) << frame << ".ppm";
@@ -49,7 +49,8 @@ under construction
         render(fb, map, player, tex_walls);
         drop_ppm_image(ss.str(), fb.img, fb.w, fb.h);
     }
-</source>
+```
+
 Ну а вот результат:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/012.gif"/>
