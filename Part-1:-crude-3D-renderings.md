@@ -75,33 +75,33 @@ We need a map of our world. At this step I just want to define the data structur
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/002.png"/>
 
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/c6a12066bffdaf09e0fb68551e9eaea995fdab49">можно посмотреть тут</a>. Там всё просто: я захардкодил карту в одномерный массив символов, определил функцию отрисовки прямоугольника, да прошёлся по карте, отрисовав каждую клеточку.
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/c6a12066bffdaf09e0fb68551e9eaea995fdab49">modifications here</a>. It is very simple: I have hardcoded the map into a one-dimensional array, defined a draw_rectangle function, and have drawn every non-empty cell of the map.
 
-Напоминаю, что вот эта кнопка даст запустить код прямо на этом этапе:
+I remind you that this button will let you run the code right at this step:
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/c6a12066bffdaf09e0fb68551e9eaea995fdab49"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 3: добавляем игрока</h1>
-Что нам нужно, чтобы уметь нарисовать игрока на карте? GPS координат достаточно :)
+<h1>Step 3: add the player</h1>
+What do we need to be able to draw a player on a map? GPS coordinates suffice :)
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player1.png"/>
 
-Добавляем две переменные x и y, и отрисовываем игрока в соответствующем месте:
+We add two variables x and y, and then draw the player in the map:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/003.png"/>
 
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/68d2cd560e1fa6b8a8850a55cdf19ff3f34f1b03">можно посмотреть тут</a>. Про гитпод больше напоминать не буду :)
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/68d2cd560e1fa6b8a8850a55cdf19ff3f34f1b03">modifications here</a>. I won't remind you about gitpod :)
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/68d2cd560e1fa6b8a8850a55cdf19ff3f34f1b03"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 4: виртуальный дальномер aka трассировка первого луча</h1>
-Помимо координат игрока нам неплохо было бы ещё знать, в каком направлении он смотрит. Потому добавим ещё одну переменную player_a, которая даёт направление взгляда игрока (угол между направлением взгляда и осью абсцисс):
+<h1>Step 4: Virtual Rangefinder aka first raycasting</h1>
+In addition to the player's coordinates, it would be nice to know in which direction he is looking. So let's add `player_a` variable, it gives the direction of the player's gaze (the angle between the view direction and the x axis):
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player2.png"/>
 
-А теперь я хочу иметь возможность скользить вдоль оранжевого луча. Как это делать? Предельно просто. Давайте рассмотрим зелёный прямоугольный треугольник. Мы знаем, что cos(player_a) = a/c, и что sin(player_a) = b/c. 
+Now I want a point to slide along the orange ray. How to do it? Extremely simple, look at the green triangle. We know that `cos(player_a) = a/c`, and `sin(player_a) = b/c`. 
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player3.png"/>
 
