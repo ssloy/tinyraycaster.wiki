@@ -1,7 +1,7 @@
 <h1>Step 9: loading the textures</h1>
 It's time to work with textures. I'm lazy to write my own image loader, so I took the very nice <a href="https://github.com/nothings/stb">stb</a> library. I prepared a file with wall textures; all textures are square images packed in the file horizontally:
 
-<img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/walltext.png"/>
+![](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/walltext.png)
 
 At this step, I'm just loading textures in the memory. In order to check that the code is working properly, I just draw a texture with index 5 in the upper left corner of the screen:
 
