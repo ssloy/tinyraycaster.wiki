@@ -138,6 +138,7 @@ Casting one ray is good, but our eyes see a sector. Let us call the camera angle
 And then we cast 512 rays (by the way, why 512?), sweeping all the field of view:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/005.png"/>
+
 You can see <a href="https://github.com/ssloy/tinyraycaster/commit/e7a8b510aeefd3eb5fee981f5b3c4334835ce510">the modifications here</a>. 
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/e7a8b510aeefd3eb5fee981f5b3c4334835ce510"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
