@@ -4,7 +4,7 @@ I'm convinced that to become a good programmer one needs to write code for his o
 
 This video shows what lies in this repository:
 [![TinyRayCaster](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/017.png)](https://youtu.be/zPIVTqVilCM)
-At the time I write this text, the repository contains mere 486 lines of code:
+At the time I write this text, the repository contains mere 486 lines of code, that is why I call it tinyraycaster:
 
 ```sh
 haqreu@daffodil:~/tinyraycaster$ cat *.cpp *.h | wc -l
