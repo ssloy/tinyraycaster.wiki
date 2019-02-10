@@ -154,27 +154,27 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/da2257985
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/da2257985e6a9b97eaafc13ccf6578dc3fdb1959"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 7: первая анимация</h1>
-На этом этапе мы впервые рисуем что-то динамическое (я просто скидываю на диск 360 картинок). Всё тривиально: я изменяю player_a, отрисовываю картинку, сохраняю, изменяю player_a, отрисовываю, сохраняю. Чтобы было чуть веселее, я каждому типу клетки в нашей карте присвоил случайное значение цвета.
+<h1>Step 7: first animation</h1>
+At this step we first create something dynamic (I simply drop 360 pictures). It is trivial: in a loop I change `player_a`, render the image, drop it, change `player_a`, render the image, drop it. To better see what is happening, I assign a random color to each map cell type:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/007.gif"/>
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/ff7d714453501de5aeac21607fc05b4c76fab5d7">можно посмотреть тут</a>. 
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/ff7d714453501de5aeac21607fc05b4c76fab5d7">modifications here</a>. 
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/ff7d714453501de5aeac21607fc05b4c76fab5d7"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 8: коррекция "рыбьего глаза"</h1>
-Вы обратили внимание, какой отличный эффект "рыбьего глаза" у нас получается, когда мы смотрим на стенку вблизи? Примерно вот так оно выглядит:
+<h1>Step 8: fisheye distortion correction</h1>
+Have you noticed nice fisheye effect in the above animation? If we look straight at a wall, we see something like this:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/cosine-correction_1.png"/>
 
-Почему? Да очень просто. Вот мы смотрим на стенку:
+Why? Very simple. Let us suppose we are looking at a wall:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/cosine-correction_2.png"/>
 
-Для отрисовки нашей стены мы заметаем фиолетовым лучом наш синий сектор обзора. Возьмём конкретное значение направления луча, как на этой картинке. Длина оранжевого отрезка явно меньше длины фиолетового. Поскольку для определения высоты каждого вертикального отрезка, что мы рисуем на экране, мы делим на расстояние до преграды, рыбий глаз вполне закономерен. 
+To render the scene, the magenta ray sweeps the field of view. Let us fix an arbitrary ray direction. The length of the orange segment is inferior to the length of the magenta segment. Each "stake" height depends on the distance from the camera (we divide the screen height by the distance to the "stake"), so the fisheye distortion is only normal.
 
-Скорректировать это искажение совсем несложно, <a href="https://github.com/ssloy/tinyraycaster/commit/35ed743b6f4fbe84b454edde5d04c1c5518bcbf0">посмотрите, как это делается</a>.  Пожалуйста, убедитесь, что вы понимаете, откуда там взялся косинус. Нарисовать схему на листочке сильно помогает.
+It is very easy to correct this distirtion, <a href="https://github.com/ssloy/tinyraycaster/commit/35ed743b6f4fbe84b454edde5d04c1c5518bcbf0">you can check how it is made</a>. Please make sure you understand where the cosine came from. Drawing a diagram on a piece of paper helps a lot.
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/008.gif"/>
 
