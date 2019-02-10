@@ -1,6 +1,6 @@
 So, I start with a bare C++ compiler, nothing else. I break the code into steps; as in my previous articles on graphics, I adhere to the rule "one step = one commit". Github offers a very nice way to highlight changes made with every commit.
 
-<h1>Step 1: Saving an image to disk</h1>
+<h1>Step 1: Save an image to disk</h1>
 Okay, here we go. We're still a long way from the GUI, so first we'll just save pictures to disk. Altogether, we need to be able to store an image in the computer's memory and save it to disk in a standard format. I want to get a file like this one:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/001.png" />
@@ -128,28 +128,28 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/9475f8d10
 
 <hr/>
 <h1>Step 5: field of view</h1>
-Один луч это прекрасно, но всё же наши глаза видят целый сектор. Давайте назовём угол обзора fov (field of view):
+Casting one ray is good, but our eyes see a sector. Let us call the camera angle `fov` (field of view):
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player4.png"/>
 
-И выпустим 512 лучей (кстати, почему 512?), плавно заметая весь сектор обзора:
+And then we cast 512 rays (by the way, why 512?), sweeping all the field of view:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/005.png"/>
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/e7a8b510aeefd3eb5fee981f5b3c4334835ce510">можно посмотреть тут</a>. 
+You can see <a href="https://github.com/ssloy/tinyraycaster/commit/e7a8b510aeefd3eb5fee981f5b3c4334835ce510">the modifications here</a>. 
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/e7a8b510aeefd3eb5fee981f5b3c4334835ce510"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Этап 6: 3Д!</h1>
-А теперь ключевой момент. Для каждого из 512 лучей мы получили расстояние до ближайшего препятствия, так? А теперь давайте сделаем вторую картинку шириной (спойлер) 512 пикселей; в которой мы для каждого луча будем рисовать один вертикальный отрезок, причём высота отрезка обратно пропорциональна расстоянию до препятствия:
+<h1>Step 6: 3D!</h1>
+This step is a key for the success. For each of the 512 rays we compute the distance to the nearest obstacle? Now let's create a second picture (spoiler alert!) 512 pixels wide. To make this picture we will draw vertical segments, one per ray we cast. The height of vertical segments is inversely proportional to the distance to the nearest obstacle:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/006.png"/>
 
-Ещё раз, это ключевой момент создания иллюзии 3Д, убедитесь, что вы понимаете, о чём идёт речь. Рисуя вертикальные отрезки, по факту, мы рисуем частокол, где высота каждого кола тем меньше, чем дальше он от нас находится:
+Again, this is a key moment to create 3D illusions. Be sure you know what I talk about. When we draw vertical segments, in fact, we draw a palisade; the height of each stake depends on the distance from the camera:
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/St_Fagans_Celtic_village_palisade.jpg"/>
 
-Внесённые изменения <a href="https://github.com/ssloy/tinyraycaster/commit/da2257985e6a9b97eaafc13ccf6578dc3fdb1959">можно посмотреть тут</a>. 
+You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/da2257985e6a9b97eaafc13ccf6578dc3fdb1959">modifications here</a>. 
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/da2257985e6a9b97eaafc13ccf6578dc3fdb1959"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
