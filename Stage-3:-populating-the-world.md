@@ -3,7 +3,7 @@ under construction
 <h1>Этап 13: рисуем монстров на карте</h1>
 Что такое монстр в нашей игре? Это его координаты и номер текстуры:
 
-<source lang="cpp">
+```c++
 struct Sprite {
     float x, y;
     size_t tex_id;
@@ -12,7 +12,8 @@ struct Sprite {
 [..]
 
 std::vector<Sprite> sprites{ {1.834, 8.765, 0}, {5.323, 5.365, 1}, {4.123, 10.265, 1} };
-</source>
+```
+
 Определив несколько монстров, для начала просто отрисуем их на карте:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/013.png"/>
@@ -24,7 +25,7 @@ std::vector<Sprite> sprites{ {1.834, 8.765, 0}, {5.323, 5.365, 1}, {4.123, 10.26
 <h1>Этап 14: чёрные квадраты вместо монстров в 3Д</h1>
 Теперь будем рисовать спрайты в 3Д окошке. Для этого нам нужно определить две вещи: положение спрайта на экране и его размер. Вот так выглядит функция, рисующая чёрный квадратик на месте каждого спрайта:
 
-<source lang="cpp">
+```c++
 void draw_sprite(Sprite &sprite, FrameBuffer &fb, Player &player, Texture &tex_sprites) {
     // absolute direction from the player to the sprite (in radians)
     float sprite_dir = atan2(sprite.y - player.y, sprite.x - player.x);
@@ -47,7 +48,8 @@ void draw_sprite(Sprite &sprite, FrameBuffer &fb, Player &player, Texture &tex_s
         }
     }
 }
-</source>
+```
+
 Давайте разбираться, как она работает. Вот схема:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/sprite.png"/>
