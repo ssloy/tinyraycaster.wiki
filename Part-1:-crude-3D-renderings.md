@@ -166,7 +166,7 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/ff7d71445
 <h1>Step 8: fisheye distortion correction</h1>
 Have you noticed nice fisheye effect in the above animation? If we look straight at a wall, we see something like this:
 
-<img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/cosine-correction_1.png"/>
+![](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/cosine-correction_1.png)
 
 Why? Very simple. Let us suppose we are looking at a wall:
 
