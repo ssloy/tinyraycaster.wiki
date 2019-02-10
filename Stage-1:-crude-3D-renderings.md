@@ -1,15 +1,11 @@
-under construction
+So, I start with a bare C++ compiler, nothing else. I break the code into steps; as in my previous articles on graphics, I adhere to the rule "one step = one commit". Github offers a very nice way to highlight changes made with every commit.
 
-
-
-Итак, я разбиваю весь код на этапы, стартуя с голого компилятора C++. Как и в предыдущих моих статьях по графике (<a href="https://habr.com/ru/post/436790/">тыц</a>, <a href="https://habr.com/ru/post/437714//">тыц</a>, <a href="https://habr.com/ru/post/438646/">тыц</a>), я придерживаюсь правила "один этап = один коммит", так как github позволяет очень удобно просматривать историю изменений кода.
-
-<h1>Этап 1: сохранение картинки на диск</h1>
-Итак, поехали. До оконного интерфейса нам ещё очень далеко, для начала мы будем просто сохранять картинки на диск. Итого, нам нужно уметь хранить картинку в памяти компьютера и сохранять её на диск в формате, который поймёт какая-нибудь сторонняя программа. Я хочу получить вот такой файл:
+<h1>Step 1: Saving an image to disk</h1>
+Okay, here we go. We're still a long way from the GUI, so first we'll just save pictures to disk. Altogether, we need to be able to store an image in the computer's memory and save it to disk in a standard format. I want to get a file like this one:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/001.png" />
 
-<a href="https://github.com/ssloy/tinyraycaster/commit/90b7cfb0f2e715219f81836b8b3130a5f54c3ef2">Вот так выглядит</a> полный C++ код, который рисует то, что нам нужно:
+The full C++ code for this step <a href="https://github.com/ssloy/tinyraycaster/commit/90b7cfb0f2e715219f81836b8b3130a5f54c3ef2">is available in this commit</a>, it is short, so let us list it here:
 
 ```c++
 #include <iostream>
