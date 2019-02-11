@@ -12,7 +12,9 @@ The source code for the 19th step is <a href="https://github.com/ssloy/tinyrayca
 
 [![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/ssloy/tinyraycaster)
 
-Note how Gitpod is awesome, it allows to run SDL2 games directly in the browser! A typical execution of the code looks something like this (click on the image for a youtube video):
+Note how Gitpod is awesome, it allows to run SDL2 games directly in the browser! wasd are used to control the player.
+
+A typical execution of the code looks something like this (click on the image for a youtube video):
 
 [![TinyRayCaster](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/017.png)](https://youtu.be/zPIVTqVilCM)
 
