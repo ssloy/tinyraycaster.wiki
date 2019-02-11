@@ -73,6 +73,7 @@ Next, I store a two-dimensional picture in a normal one-dimensional array. To ac
 Finally a dooble loop sweeps the picture and fills it with a color gradient. The image is dropped to the disk in .ppm file format.
 
 <hr/>
+
 <h1>Step 2: draw the map</h1>
 We need a map of our world. At this step I just want to define the data structure and draw a map on the screen. That's how should look like:
 
@@ -85,6 +86,7 @@ I remind you that this button will let you run the code right at this step:
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/c6a12066bffdaf09e0fb68551e9eaea995fdab49"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
+
 <h1>Step 3: add the player</h1>
 What do we need to be able to draw a player on a map? GPS coordinates suffice :)
 
@@ -99,6 +101,7 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/68d2cd560
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/68d2cd560e1fa6b8a8850a55cdf19ff3f34f1b03"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
+
 <h1>Step 4: virtual rangefinder aka first raycasting</h1>
 In addition to the player's coordinates, it would be nice to know in which direction he is looking. So let's add `player_a` variable, it gives the direction of the player's gaze (the angle between the view direction and the x axis):
 
@@ -130,8 +133,10 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/9475f8d10
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/9475f8d10d9d3a3e9eae04e4910f4f7f7cbccdd8"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Step 5: field of view</h1>
+
+# Step 5: field of view
 Casting one ray is good, but our eyes see a sector. Let us call the camera angle `fov` (field of view):
+
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player4.png"/>
 
@@ -144,6 +149,7 @@ You can see <a href="https://github.com/ssloy/tinyraycaster/commit/e7a8b510aeefd
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/e7a8b510aeefd3eb5fee981f5b3c4334835ce510"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
+
 <h1>Step 6: 3D!</h1>
 This step is a key for the success. For each of the 512 rays we compute the distance to the nearest obstacle? Now let's create a second picture (spoiler alert!) 512 pixels wide. To make this picture we will draw vertical segments, one per ray we cast. The height of vertical segments is inversely proportional to the distance to the nearest obstacle:
 
@@ -158,6 +164,7 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/da2257985
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/da2257985e6a9b97eaafc13ccf6578dc3fdb1959"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
+
 <h1>Step 7: first animation</h1>
 At this step we first create something dynamic (I simply drop 360 pictures). It is trivial: in a loop I change `player_a`, render the image, drop it, change `player_a`, render the image, drop it. To better see what is happening, I assign a random color to each map cell type:
 
@@ -167,6 +174,7 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/ff7d71445
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/ff7d714453501de5aeac21607fc05b4c76fab5d7"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
+
 <h1>Step 8: fisheye distortion correction</h1>
 Have you noticed nice fisheye effect in the above animation? If we look straight at a wall, we see something like this:
 
