@@ -165,7 +165,7 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/da2257985
 
 <hr/>
 
-<h1>Step 7: first animation</h1>
+# Step 7: first animation
 At this step we first create something dynamic (I simply drop 360 pictures). It is trivial: in a loop I change `player_a`, render the image, drop it, change `player_a`, render the image, drop it. To better see what is happening, I assign a random color to each map cell type:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/007.gif"/>
