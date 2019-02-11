@@ -64,8 +64,9 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/3d99cf0bb
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraycaster/tree/3d99cf0bb63a5a95a9868dbc1c1f011ace665c15"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
 <hr/>
-<h1>Step 15: depth map</h1>
-Our squares are miraculously good, if not for one problem: the farthes monster hides behind the wall, while the black square is drawn entirely. How to fix that? Very simple. We draw sprites *after* the walls have been drawn. Therefore, for each column of our screen (each ray casted) we know the distance to the nearest wall. Let's save these distances into an `array[512]`. Later on, pass this array to the sprite drawing function. Sprites are also drawn column by column, thus for each sprite column we can compare the distance with the depth array.
+
+# Step 15: depth map
+Our squares are exquisite, if not for one problem: the farthest monster hides behind the wall, while the black square is drawn entirely. How to fix that? Very simple. We draw sprites *after* the walls have been drawn. Therefore, for each column of our screen (each ray casted) we know the distance to the nearest wall. Let's save these distances into an `array[512]`. Later on, pass this array to the sprite drawing function. Sprites are also drawn column by column, thus for each sprite column we can compare the distance with the depth array.
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/015.png?2"/>
 
