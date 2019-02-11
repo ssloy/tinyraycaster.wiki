@@ -102,7 +102,7 @@ You can see the <a href="https://github.com/ssloy/tinyraycaster/commit/68d2cd560
 
 <hr/>
 
-<h1>Step 4: virtual rangefinder aka first raycasting</h1>
+# Step 4: virtual rangefinder aka first raycasting
 In addition to the player's coordinates, it would be nice to know in which direction he is looking. So let's add `player_a` variable, it gives the direction of the player's gaze (the angle between the view direction and the x axis):
 
 [](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/player2.png)
