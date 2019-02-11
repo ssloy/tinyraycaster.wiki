@@ -1,4 +1,4 @@
-![read this ->](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/readthis.png)
+![read this ->](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/readthis.png?)
 
 At the time I write this text, the repository contains mere 486 lines of code, that is why I call it tinyraycaster:
 
@@ -19,5 +19,5 @@ This repository does not contain a complete game. It is meant for you to program
 
 
 
-In my opinion, to become a good programmer one needs to write code for his own pleasure, and not just park his posterior at university programming lectures / work desk. Strangely enough, in our university, future programmers develop endless series of CD/book catalogues and other boring things. Grrhmm. My goal is to show examples of projects that are *fun* to do. It's a virtuous circle: if it's interesting to do a project, a student spends a lot of time on it, gains experience and sees even more interesting things around (these things become more accessible!), and then plunges into a new project again. It is called project based learning, and I am a huge fan of the concept.
+I do believe that, to become a good programmer, one needs to write code for his own pleasure, and not just park his posterior at university programming lectures / work desk. Strangely enough, in our university, future programmers develop endless series of CD/book catalogues and other boring things. Grrhmm. My goal is to show examples of projects that are *fun* to do. It's a virtuous circle: if it's interesting to do a project, a student spends a lot of time on it, gains experience and sees even more interesting things around (these things become more accessible!), and then plunges into a new project again. It is called project based learning, and I am a huge fan of the concept.
 
