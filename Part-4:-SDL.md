@@ -29,4 +29,4 @@ haqreu@daffodil:~/tinyraycaster$ cat *.cpp *.h | wc -l
 
 I intentionally did not polish the source code, throwing at you my dirty laundry. Yup, that's what my code looks like (and I'm not the only one). One Saturday morning I just sat down and wrote this :)
 
-I didn't make a completed game, my goal is to give an initial impulse to your fantasy. Write your own code, it be better than mine for sure. Share your code, share your ideas, send pull requests.
+I didn't make a completed game, my goal is to give an initial impulse to your fantasy. Write your own code, it will be better than mine for sure. Share your code, share your ideas, send pull requests.
