@@ -1,5 +1,3 @@
-![read this ->](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/readthis.png?)
-
 This video (clickable) shows what lies in this repository:
 [![TinyRayCaster](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/017.png)](https://youtu.be/zPIVTqVilCM)
 
